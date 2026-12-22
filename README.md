@@ -25,7 +25,7 @@ The application combines dense semantic retrieval with low-latency structured LL
 ### 1. Knowledge Indexing & Dense Retrieval (FAISS + SentenceTransformers)
 - Banking SOPs, KYC guidelines, loan eligibility criteria, UPI refund timelines, and fraud escalation protocols are segmented into structured text chunks with metadata (`doc_id`, `category`, `policy_ref`, and `source`).
 - Dense vector embeddings are generated via `SentenceTransformers` and indexed in **FAISS** (`rag_index/banking_rag.index` paired with `rag_index/rag_chunks.json`).
-- At query time, the incoming customer message is embedded and matched against the FAISS index to retrieve the top-$k$ most relevant policy chunks along with cosine/inner-product similarity scores.
+- At query time, the incoming customer message is embedded and matched against the FAISS index to retrieve the top-k most relevant policy chunks along with cosine/inner-product similarity scores.
 
 ### 2. Structured Triage Reasoning (Groq LLM Engine)
 - Retrieved policy chunks and the customer query are passed to `GroqBankingTriage` (`groq_triage.py`), which invokes Groq's inference API (`openai/gpt-oss-120b` or `openai/gpt-oss-20b`) with low temperature (`0.1`) and JSON output constraints.
